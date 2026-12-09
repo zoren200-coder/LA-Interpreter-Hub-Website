@@ -52,16 +52,21 @@
     '<circle cx="10" cy="10" r="6"></circle><path d="m15 15 6 6"></path>';
   search.prepend(icon);
 
-  nav.replaceChildren(
+    nav.replaceChildren(
     link('Home', 'index.html'),
+    link('About the Hub', 'about.html'),
     categoryGroup(catalog.categories[0]),
     categoryGroup(catalog.categories[1]),
     categoryGroup(catalog.categories[2]),
     link('Interpreter Directory', 'directory.html'),
-    link('About the Hub', 'index.html#about'),
     link('Membership', 'membership.html'),
     search
   );
+
+  if (location.pathname.endsWith('/about.html')) {
+    nav.querySelector('a[href="about.html"]')
+      ?.setAttribute('aria-current', 'page');
+  }
 
   const button = document.querySelector('.menu');
 
